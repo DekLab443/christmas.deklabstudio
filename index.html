@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061325">
+  <title>Merry Christmas 2026 | โรงเรียนเจริญศีลป์ศึกษา (โพธิ์คำอนุสรณ์)</title>
+  <meta name="description" content="เว็บไซต์ประชาสัมพันธ์งานวันคริสต์มาส ประจำปี 2026 โรงเรียนเจริญศีลป์ศึกษา (โพธิ์คำอนุสรณ์) วันที่ 25 ธันวาคม 2026 รวมตารางกิจกรรม บรรยากาศงาน กิจกรรมสนุก และกระดานอวยพร">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Merry Christmas 2026 — โรงเรียนเจริญศีลป์ศึกษา (โพธิ์คำอนุสรณ์)">
+  <meta property="og:description" content="ยินดีต้อนรับสู่เทศกาลแห่งความสุข วันที่ 25 ธันวาคม 2026 ร่วมนับถอยหลัง ชมตารางกิจกรรม และส่งคำอวยพรไปด้วยกัน">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-night.jpg">
+
+  <!-- Google Fonts: Fraunces (Festive Display) + Noto Sans Thai (Clean Modern Thai UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23061325'/%3E%3Cpath d='M18 4l3.6 9.8L32 14.5l-8 6.8 2.4 10.2L18 26l-8.4 5.5L12 21.3l-8-6.8 10.4-.7z' fill='%23f2c14e'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Lightweight Snowfall Canvas (Respects reduced-motion & toggle button) -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Skip to content link for accessibility -->
+  <a href="#countdown" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="หน้าแรก งานคริสต์มาส โรงเรียนเจริญศีลป์ศึกษา">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.4" opacity="0.45"/>
+            <path d="M18 5 L21.1 13.4 L30 14.1 L23.2 19.9 L25.3 28.6 L18 23.9 L10.7 28.6 L12.8 19.9 L6 14.1 L14.9 13.4 Z" fill="var(--festive-gold)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-name">โรงเรียนเจริญศีลป์ศึกษา</strong>
+          <span class="brand-sub">โพธิ์คำอนุสรณ์ • Christmas 2026</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">หน้าแรก</a></li>
+          <li><a href="#about" class="nav-link">แนะนำงาน</a></li>
+          <li><a href="#schedule" class="nav-link">ตารางกิจกรรม</a></li>
+          <li><a href="#activities" class="nav-link">ความสนุก</a></li>
+          <li><a href="#gallery" class="nav-link">แกลเลอรี</a></li>
+          <li><a href="#wishes" class="nav-link">คำอวยพร</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="snow-toggle" aria-pressed="true" title="เปิดหรือปิดหิมะตก" aria-label="เปิดหรือปิดเอฟเฟกต์หิมะตก">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+            <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+          </svg>
+          <span class="snow-label">หิมะ</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="เปิดเมนูนำทาง">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="เมนูมือถือ">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link">หน้าแรก</a></li>
+          <li><a href="#countdown" class="mobile-nav-link">นับถอยหลัง</a></li>
+          <li><a href="#about" class="mobile-nav-link">แนะนำงาน</a></li>
+          <li><a href="#schedule" class="mobile-nav-link">ตารางกิจกรรม</a></li>
+          <li><a href="#activities" class="mobile-nav-link">กิจกรรมและความสนุก</a></li>
+          <li><a href="#gallery" class="mobile-nav-link">ภาพบรรยากาศ</a></li>
+          <li><a href="#wishes" class="mobile-nav-link">ข้อความอวยพร</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-night.jpg" alt="" class="hero-bg-img" decoding="async" fetchpriority="high">
+        <div class="hero-overlay"></div>
+      </div>
+
+      <!-- Fairy Lights Garland draped gracefully below the navbar -->
+      <div class="fairy-garland" aria-hidden="true">
+        <svg class="garland-wire" viewBox="0 0 1440 52" preserveAspectRatio="none" focusable="false">
+          <path d="M0,10 Q180,48 360,12 T720,12 T1080,12 T1440,10" fill="none" stroke="rgba(242,193,78,0.42)" stroke-width="1.5"/>
+        </svg>
+        <div class="garland-bulbs" id="garland-bulbs"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="hero-school">โรงเรียนเจริญศีลป์ศึกษา (โพธิ์คำอนุสรณ์)</p>
+
+        <h1 class="hero-title" id="hero-title">Merry Christmas 2026</h1>
+
+        <p class="hero-subtitle">ยินดีต้อนรับสู่เทศกาลแห่งความสุขของพวกเรา</p>
+
+        <div class="hero-meta" aria-label="ข้อมูลวันและสถานที่จัดงาน">
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="3"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            25 ธันวาคม 2026
+          </span>
+          <span class="meta-divider" aria-hidden="true">•</span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            ลานอเนกประสงค์และหอประชุมโรงเรียน
+          </span>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="enter-site-btn">
+            <span>เข้าสู่เว็บไซต์</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <polyline points="19 12 12 19 5 12"/>
+            </svg>
+          </button>
+          <a href="#schedule" class="btn btn-ghost">ดูตารางกิจกรรม</a>
+        </div>
+
+        <!-- Subtle School Colors Ribbon Indicator -->
+        <div class="palette-ribbon" aria-hidden="true" title="สีประจำโรงเรียน ฟ้า-ส้ม ผสานสีเทศกาล แดง-เขียว-ทอง">
+          <span style="background: var(--school-blue);"></span>
+          <span style="background: var(--school-orange);"></span>
+          <span style="background: var(--festive-red);"></span>
+          <span style="background: var(--festive-green);"></span>
+          <span style="background: var(--festive-gold);"></span>
+        </div>
+      </div>
+
+      <a href="#countdown" class="scroll-cue" aria-label="เลื่อนลงไปยังส่วนนับถอยหลัง">
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ==================== REAL-TIME COUNTDOWN ==================== -->
+    <section class="countdown-section" id="countdown" aria-labelledby="countdown-title">
+      <div class="container">
+        <div class="countdown-panel reveal">
+          <div class="countdown-header">
+            <p class="section-eyebrow">COUNTDOWN • เขตเวลาประเทศไทย (Asia/Bangkok)</p>
+            <h2 class="countdown-title" id="countdown-title">นับถอยหลังสู่วันคริสต์มาสของโรงเรียน</h2>
+            <p class="countdown-meta" id="countdown-target-label">วันศุกร์ที่ 25 ธันวาคม 2026 • เวลาเริ่มงาน 08:00 น.</p>
+          </div>
+
+          <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="off">
+            <div class="time-card time-blue">
+              <span class="time-value" id="cd-days">00</span>
+              <span class="time-label">วัน</span>
+            </div>
+            <div class="time-card time-orange">
+              <span class="time-value" id="cd-hours">00</span>
+              <span class="time-label">ชั่วโมง</span>
+            </div>
+            <div class="time-card time-gold">
+              <span class="time-value" id="cd-minutes">00</span>
+              <span class="time-label">นาที</span>
+            </div>
+            <div class="time-card time-red">
+              <span class="time-value" id="cd-seconds">00</span>
+              <span class="time-label">วินาที</span>
+            </div>
+          </div>
+
+          <!-- Displayed automatically when countdown reaches zero -->
+          <div class="countdown-celebrate" id="countdown-celebrate" hidden>
+            <div class="celebrate-star" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                <path d="M24 3 L29 17 L44 18 L32.5 27.5 L36 42 L24 34 L12 42 L15.5 27.5 L4 18 L19 17 Z" fill="var(--festive-gold)"/>
+              </svg>
+            </div>
+            <p class="celebrate-message">ถึงเวลาแห่งความสุขแล้ว! Merry Christmas!</p>
+            <p class="celebrate-sub">ขอเชิญนักเรียน คณะครู และผู้ปกครองมาร่วมสร้างรอยยิ้มและความทรงจำดี ๆ ไปด้วยกัน</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT EVENT ==================== -->
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <p class="section-eyebrow">ABOUT THE EVENT</p>
+          <h2 class="section-title" id="about-title">คืนแห่งแสงไฟและรอยยิ้ม<br>ชาวเจริญศีลป์ศึกษา</h2>
+
+          <p class="lead-text">
+            ปลายปีนี้ ขอเชิญชวนพี่น้องนักเรียน คุณครู และผู้ปกครองมาร่วมสัมผัสบรรยากาศงานคริสต์มาสสุดอบอุ่น
+            ที่ผสานเอกลักษณ์สี<strong>ฟ้า-ส้ม</strong>ประจำโรงเรียนเจริญศีลป์ศึกษา (โพธิ์คำอนุสรณ์)
+            เข้ากับสีสันแห่งเทศกาล<strong>แดง เขียว และทอง</strong> ภายใต้ค่ำคืนที่เต็มไปด้วยเสียงเพลง แสงไฟระยิบระยับ และการแบ่งปัน
+          </p>
+          <p class="body-text">
+            ไม่ว่าจะเป็นการแสดงประสานเสียง เวทีดนตรีสดของน้อง ๆ กิจกรรมภาษาอังกฤษแสนสนุก
+            ซุ้มขนมและเครื่องดื่มอุ่นใจ ไปจนถึงช่วงเวลาจับสลากและแลกของขวัญที่ทุกคนรอคอย
+            มาร่วมเก็บภาพความประทับใจส่งท้ายปี 2026 ไปพร้อมกันนะครับ
+          </p>
+
+          <dl class="event-facts">
+            <div class="fact-item">
+              <dt>วันที่จัดงาน</dt>
+              <dd>25 ธันวาคม 2026</dd>
+            </div>
+            <div class="fact-item">
+              <dt>เวลา</dt>
+              <dd id="about-time-range">08:00 – 16:30 น.</dd>
+            </div>
+            <div class="fact-item">
+              <dt>สถานที่</dt>
+              <dd>ลานอเนกประสงค์ &amp; หอประชุมโรงเรียน</dd>
+            </div>
+            <div class="fact-item">
+              <dt>ธีมการแต่งกาย</dt>
+              <dd>ฟ้า-ส้ม หรือ แดง-เขียว-ทอง</dd>
+            </div>
+          </dl>
+
+          <div class="about-cta">
+            <a href="#activities" class="btn btn-secondary">สำรวจกิจกรรมทั้งหมด</a>
+            <a href="#wishes" class="text-link">ฝากคำอวยพรบนกระดาน →</a>
+          </div>
+        </div>
+
+        <div class="about-visual reveal">
+          <figure class="featured-frame">
+            <!-- เปลี่ยนเป็นภาพถ่ายงานจริงได้ที่ assets/gallery-tree.jpg -->
+            <img src="assets/gallery-tree.jpg" alt="ต้นคริสต์มาสประดับริบบิ้นสีฟ้าและส้ม ดาวทอง และของขวัญใต้ต้นไม้ในลานโรงเรียน" loading="lazy" decoding="async">
+            <figcaption>
+              <strong>ต้นคริสต์มาสประจำงาน</strong>
+              <span>ประดับริบบิ้นฟ้า-ส้ม ดาวทอง และลูกบอลแดง-เขียว ณ ลานกลางโรงเรียน</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCHEDULE ==================== -->
+    <section class="section schedule-section" id="schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-eyebrow">EVENT SCHEDULE</p>
+          <h2 class="section-title" id="schedule-title">ตารางกิจกรรมช่วงเช้าและช่วงบ่าย</h2>
+          <p class="section-desc">วางแผนเวลาความสนุกไว้ล่วงหน้า จะได้ไม่พลาดทุกช่วงเวลาไฮไลต์ตลอดทั้งวัน</p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="กรองตารางกิจกรรมตามช่วงเวลา">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-period="all">
+            ทั้งหมดตลอดวัน
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="morning">
+            ช่วงเช้า (08:00 – 12:00)
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="afternoon">
+            ช่วงบ่าย (13:00 – 16:30)
+          </button>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline" id="schedule-list" role="region" aria-live="polite" aria-label="รายการกำหนดการ"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITIES ==================== -->
+    <section class="section activities-section" id="activities" aria-labelledby="activities-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-eyebrow">FUN &amp; HIGHLIGHTS</p>
+          <h2 class="section-title" id="activities-title">กิจกรรมและความสนุกภายในงาน</h2>
+          <p class="section-desc">คลิกที่แต่ละกิจกรรมเพื่อดูรายละเอียด สถานที่ และคำแนะนำก่อนเข้าร่วม</p>
+        </div>
+
+        <div class="activities-grid" id="activities-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== GALLERY ==================== -->
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-eyebrow">PHOTO GALLERY</p>
+          <h2 class="section-title" id="gallery-title">ภาพบรรยากาศงานคริสต์มาส</h2>
+          <p class="section-desc">สัมผัสกลิ่นอายแสงไฟประดับ เวทีดนตรี และรอยยิ้มอบอุ่น คลิกที่รูปเพื่อเปิดชมแบบเต็มหน้าจอ</p>
+        </div>
+
+        <div class="gallery-filters" role="group" aria-label="กรองภาพถ่าย">
+          <button type="button" class="chip-btn active" data-gallery-filter="all">ทั้งหมด</button>
+          <button type="button" class="chip-btn" data-gallery-filter="atmosphere">บรรยากาศงาน</button>
+          <button type="button" class="chip-btn" data-gallery-filter="stage">การแสดง</button>
+          <button type="button" class="chip-btn" data-gallery-filter="tree">ต้นคริสต์มาส &amp; ของขวัญ</button>
+        </div>
+
+        <!-- หมายเหตุสำหรับผู้ดูแลเว็บ: สามารถแทนที่ภาพถ่ายในโฟลเดอร์ assets/ ด้วยภาพบรรยากาศวันงานจริงได้ทันที -->
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <p class="gallery-note">* ภาพตัวอย่างบรรยากาศจำลองเพื่อการประชาสัมพันธ์ — สามารถอัปเดตเป็นภาพถ่ายจริงหลังวันงานได้ง่ายใน <code>script.js</code></p>
+      </div>
+    </section>
+
+    <!-- ==================== WISHES & INTERACTIVE WISH WALL ==================== -->
+    <section class="section wishes-section" id="wishes" aria-labelledby="wishes-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-eyebrow">SEASON'S GREETINGS</p>
+          <h2 class="section-title" id="wishes-title">ข้อความอวยพรวันคริสต์มาส</h2>
+          <p class="section-desc">ร่วมส่งต่อความปรารถนาดีและกำลังใจส่งท้ายปี 2026 ให้เพื่อน ๆ และคุณครู</p>
+        </div>
+
+        <!-- Official School Greeting Cards -->
+        <div class="featured-wishes reveal">
+          <article class="wish-feature wish-accent-blue">
+            <p class="wish-quote">
+              “ขอให้เทศกาลคริสต์มาสปี 2026 นำพาความสุข ความอบอุ่น และแรงบันดาลใจใหม่ ๆ มาสู่ครอบครัวนักเรียน คณะครู และบุคลากรโรงเรียนเจริญศีลป์ศึกษาทุกคน”
+            </p>
+            <footer class="wish-author">
+              <strong>คณะผู้บริหารโรงเรียน</strong>
+              <span>โรงเรียนเจริญศีลป์ศึกษา (โพธิ์คำอนุสรณ์)</span>
+            </footer>
+          </article>
+
+          <article class="wish-feature wish-accent-orange">
+            <p class="wish-quote">
+              “ขอบคุณนักเรียนทุกคนที่ตั้งใจเรียนและร่วมสร้างสีสันตลอดปีที่ผ่านมา ขอให้ทุกคนมีสุขภาพแข็งแรง สมหวัง และเปล่งประกายเหมือนดาวบนยอดต้นคริสต์มาส”
+            </p>
+            <footer class="wish-author">
+              <strong>คณะครูและกลุ่มสาระฯ ภาษาต่างประเทศ</strong>
+              <span>ทีมผู้จัดงาน Christmas 2026</span>
+            </footer>
+          </article>
+
+          <article class="wish-feature wish-accent-gold">
+            <p class="wish-quote">
+              “ปีนี้พวกเรามีความทรงจำดี ๆ เยอะมากเลย! มาฉลองวันคริสต์มาสด้วยกัน เติมพลังใจให้เต็ม แล้วก้าวสู่ปี 2027 อย่างมีความสุขด้วยกันนะ”
+            </p>
+            <footer class="wish-author">
+              <strong>สภานักเรียน ประจำปี 2026</strong>
+              <span>ตัวแทนนักเรียนทุกคน</span>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Interactive Wish Wall Form + Posted Cards -->
+        <div class="wish-wall-layout reveal">
+          <form class="wish-form" id="wish-form" novalidate>
+            <h3 class="wish-form-title">ร่วมฝากคำอวยพรของคุณ</h3>
+            <p class="wish-form-sub">ข้อความจะปรากฏบนกระดานทันที และบันทึกไว้ในเครื่องของคุณ</p>
+
+            <div class="form-group">
+              <label for="wish-name">ชื่อหรือห้องเรียน</label>
+              <input type="text" id="wish-name" name="name" maxlength="40" placeholder="เช่น น้องมายด์ ม.3/2">
+            </div>
+
+            <div class="form-group">
+              <label for="wish-message">ข้อความอวยพร <span class="required-mark">*</span></label>
+              <textarea id="wish-message" name="message" rows="3" maxlength="200" placeholder="เขียนคำอวยพรวันคริสต์มาสหรือปีใหม่..." required></textarea>
+              <div class="form-meta">
+                <span class="field-error" id="wish-error" role="alert"></span>
+                <span class="char-count" id="wish-char-count">0/200</span>
+              </div>
+            </div>
+
+            <fieldset class="form-group color-picker-group">
+              <legend>เลือกสีลูกบอลประดับ</legend>
+              <div class="ornament-options">
+                <label class="ornament-choice">
+                  <input type="radio" name="color" value="blue" checked>
+                  <span class="swatch swatch-blue">ฟ้า</span>
+                </label>
+                <label class="ornament-choice">
+                  <input type="radio" name="color" value="orange">
+                  <span class="swatch swatch-orange">ส้ม</span>
+                </label>
+                <label class="ornament-choice">
+                  <input type="radio" name="color" value="red">
+                  <span class="swatch swatch-red">แดง</span>
+                </label>
+                <label class="ornament-choice">
+                  <input type="radio" name="color" value="green">
+                  <span class="swatch swatch-green">เขียว</span>
+                </label>
+                <label class="ornament-choice">
+                  <input type="radio" name="color" value="gold">
+                  <span class="swatch swatch-gold">ทอง</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-full">ส่งคำอวยพรขึ้นกระดาน</button>
+          </form>
+
+          <div class="wish-board-wrap">
+            <div class="wish-board-header">
+              <h3 class="wish-board-title">กระดานคำอวยพรจากทุกคน</h3>
+              <span class="wish-count" id="wish-count">0 ข้อความ</span>
+            </div>
+            <div class="wish-board" id="wish-board" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-ribbon" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-crest" aria-hidden="true">
+          <!-- Custom Minimal Christmas Tree Crest SVG -->
+          <svg viewBox="0 0 64 72" width="44" height="50" fill="none">
+            <path d="M32 4 L34.6 10.6 L41.6 11.1 L36.3 15.6 L37.9 22.4 L32 18.7 L26.1 22.4 L27.7 15.6 L22.4 11.1 L29.4 10.6 Z" fill="#f2c14e"/>
+            <path d="M32 19 L18 37 H25 L14 52 H50 L39 37 H46 L32 19 Z" fill="#258a60" opacity="0.92"/>
+            <rect x="28" y="52" width="8" height="10" rx="1.5" fill="#8b5e3c"/>
+            <circle cx="27" cy="34" r="2.6" fill="#ff7e29"/>
+            <circle cx="37" cy="38" r="2.4" fill="#38a8ff"/>
+            <circle cx="24" cy="46" r="2.8" fill="#d93848"/>
+            <circle cx="39" cy="47" r="2.5" fill="#f2c14e"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="footer-school">โรงเรียนเจริญศีลป์ศึกษา (โพธิ์คำอนุสรณ์)</h2>
+          <p class="footer-thanks">
+            ขอบคุณทุกท่านที่แวะมาเยี่ยมชมเว็บไซต์งานคริสต์มาสประจำปี 2026
+            ขอให้ทุกวันของคุณเต็มไปด้วยรอยยิ้ม ความอบอุ่น และความสุขตลอดปีใหม่ที่กำลังจะมาถึง
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-links-col">
+        <h3>เมนูด่วน</h3>
+        <ul>
+          <li><a href="#home">หน้าแรก</a></li>
+          <li><a href="#countdown">นับถอยหลัง</a></li>
+          <li><a href="#about">แนะนำงาน</a></li>
+          <li><a href="#schedule">ตารางกิจกรรม</a></li>
+          <li><a href="#activities">กิจกรรมสนุก</a></li>
+          <li><a href="#gallery">แกลเลอรี</a></li>
+          <li><a href="#wishes">คำอวยพร</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-event-col">
+        <h3>กำหนดการ</h3>
+        <p>วันศุกร์ที่ 25 ธันวาคม 2026</p>
+        <p>ณ ลานอเนกประสงค์และหอประชุมโรงเรียน</p>
+        <button type="button" class="btn btn-ghost btn-sm" id="back-to-top">
+          ↑ กลับขึ้นด้านบน
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 โรงเรียนเจริญศีลป์ศึกษา (โพธิ์คำอนุสรณ์) — Merry Christmas &amp; Happy New Year</p>
+        <p class="footer-colors-label">ธีมสีฟ้า • ส้ม • แดง • เขียว • ทอง</p>
+        <p class="footer-developer">พัฒนาโดย DekLab Studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ACTIVITY DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="activity-modal" role="dialog" aria-modal="true" aria-labelledby="activity-modal-title" hidden>
+    <div class="modal-dialog activity-dialog">
+      <button type="button" class="modal-close" data-close-modal="activity-modal" aria-label="ปิดหน้าต่าง">&times;</button>
+      <div id="activity-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== GALLERY LIGHTBOX MODAL ==================== -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button type="button" class="modal-close lightbox-close" data-close-modal="lightbox-modal" aria-label="ปิดภาพขยาย">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="ภาพก่อนหน้า">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption class="lightbox-meta">
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="ภาพถัดไป">›</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
